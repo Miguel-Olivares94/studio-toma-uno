@@ -1,0 +1,148 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Toma Uno · Videos para tu negocio</title>
+<meta name="description" content="Reels y TikToks para negocios: grabamos en La Ligua, Viña y Santiago, o editamos tu material en todo Chile.">
+<link rel="icon" href="{% static 'logo.png' %}">
+<style>
+:root{--c1:#FF7A59;--c2:#E8436B;--crema:#FFF6EE;--tinta:#2B1B22;--gris:#6b5a60}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,var(--c1),var(--c2));color:var(--crema)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+nav .marca{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;text-decoration:none}
+nav img{width:44px;height:44px;border-radius:12px}
+nav .links a{margin-left:18px;text-decoration:none;font-weight:600;opacity:.95}
+.hero{padding:56px 0 80px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.05;margin:0 0 18px}
+.hero p{font-size:1.15rem;margin:0 0 26px;max-width:34ch}
+.btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn-blanco{background:var(--crema);color:var(--c2)}
+.btn-borde{border:2px solid var(--crema);color:var(--crema);margin-left:8px}
+.hero img{width:100%;max-width:340px;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.25);justify-self:center}
+section{padding:64px 0}
+h2{font-size:2rem;margin:0 0 8px}
+.sub{color:var(--gris);margin:0 0 32px}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.paso{background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(43,27,34,.06)}
+.paso b{display:block;font-size:2rem;color:var(--c2)}
+.modo{margin-top:8px}
+.modo h3{margin:28px 0 6px;font-size:1.3rem}
+.modo p{margin:0 0 16px;color:var(--gris)}
+.planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.plan{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 18px rgba(43,27,34,.06);border:2px solid transparent}
+.plan.dest{border-color:var(--c2)}
+.plan .etq{display:inline-block;background:var(--c2);color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.plan h4{margin:0;font-size:1.15rem}
+.plan .precio{font-size:1.9rem;font-weight:800;margin:6px 0}
+.plan .precio small{font-size:.9rem;font-weight:500;color:var(--gris)}
+.plan ul{padding-left:18px;margin:10px 0 0;color:var(--gris)}
+.nota{margin-top:18px;color:var(--gris);font-size:.95rem}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.galeria .v{aspect-ratio:9/16;border-radius:18px;background:linear-gradient(160deg,#fbd3c6,#f4a7b9);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-align:center;padding:12px}
+#contacto{background:#fff}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px}
+form label{font-weight:600;font-size:.9rem;display:block;margin-bottom:4px}
+form input,form select,form textarea{width:100%;padding:12px 14px;border:1.5px solid #e9d9d2;border-radius:12px;font:inherit;background:var(--crema)}
+form .full{grid-column:1/-1}
+.ok{background:#e5f4e4;border-radius:12px;padding:14px 18px;margin-bottom:18px;max-width:720px}
+.err{color:#b42318;font-size:.85rem}
+.wsp{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;border-radius:999px;padding:14px 18px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+footer{padding:28px 0;color:var(--gris);font-size:.9rem;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:32px 0 56px}.hero img{max-width:220px}.pasos{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}nav .links{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="marca" href="#"><img src="{% static 'logo.png' %}" alt="Logo Studio Toma Uno">Studio Toma Uno</a>
+      <div class="links"><a href="#como">Cómo funciona</a><a href="#planes">Planes</a><a href="#contacto">Cotizar</a></div>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Videos cortos que hacen crecer tu negocio</h1>
+        <p>Reels y TikToks con ideas, edición y publicación. Vamos a grabar a tu local o editamos el material que ya tienes.</p>
+        <a class="btn btn-blanco" href="#contacto">Cotiza gratis</a>
+        <a class="btn btn-borde" href="https://wa.me/{{ whatsapp }}?text=Hola%20Studio%20Toma%20Uno%2C%20quiero%20cotizar%20videos" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <img src="{% static 'logo.png' %}" alt="Studio Toma Uno">
+    </div>
+  </div>
+</header>
+
+<section id="como">
+  <div class="wrap">
+    <h2>Cómo funciona</h2>
+    <p class="sub">Tú nos cuentas qué quieres mostrar; nosotros nos encargamos del resto.</p>
+    <div class="pasos">
+      <div class="paso"><b>1</b>Conversamos sobre tu negocio y lo que quieres comunicar.</div>
+      <div class="paso"><b>2</b>Te proponemos ideas y guiones para el mes.</div>
+      <div class="paso"><b>3</b>Grabamos en tu local o usamos tus fotos y videos.</div>
+      <div class="paso"><b>4</b>Editamos con subtítulos y música, y lo dejamos publicado.</div>
+    </div>
+  </div>
+</section>
+
+<section id="planes">
+  <div class="wrap">
+    <h2>Planes</h2>
+    <p class="sub">Contrato mes a mes, sin permanencia. Emitimos boleta.</p>
+    <div class="modo">
+      <h3>Remoto · todo Chile</h3>
+      <p>Nos envías tu material por WhatsApp o Drive y te entregamos los videos listos.</p>
+      <div class="planes">
+        {% for p in remotos %}
+        <div class="plan"><h4>{{ p.nombre }}</h4><div class="precio">{{ p.precio }}{% if p.mes %} <small>/ mes</small>{% endif %}</div><ul>{% for d in p.detalle %}<li>{{ d }}</li>{% endfor %}</ul></div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="modo">
+      <h3>Presencial · La Ligua, Viña del Mar y Santiago</h3>
+      <p>Vamos a tu local a grabar y sumamos el material que ya tengas.</p>
+      <div class="planes">
+        {% for p in presenciales %}
+        <div class="plan{% if p.destacado %} dest{% endif %}">{% if p.destacado %}<span class="etq">Más pedido</span>{% endif %}<h4>{{ p.nombre }}</h4><div class="precio">{{ p.precio }} <small>/ mes</small></div><ul>{% for d in p.detalle %}<li>{{ d }}</li>{% endfor %}</ul></div>
+        {% endfor %}
+      </div>
+      <p class="nota">Traslado incluido en La Ligua, Cabildo, Papudo, Zapallar y La Calera. Viña del Mar +$16.000 y Santiago +$28.000 por visita.</p>
+    </div>
+  </div>
+</section>
+
+<section id="trabajos">
+  <div class="wrap">
+    <h2>Trabajos</h2>
+    <p class="sub">Pronto verás aquí nuestros videos. Mientras tanto, síguenos en Instagram <a href="https://www.instagram.com/studiotomauno/" target="_blank" rel="noopener">@studiotomauno</a>.</p>
+    <div class="galeria">
+      <div class="v">Próximo video</div><div class="v">Próximo video</div><div class="v">Próximo video</div><div class="v">Próximo video</div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <h2>Cotiza tus videos</h2>
+    <p class="sub">Déjanos tus datos y te escribimos por WhatsApp el mismo día.</p>
+    {% if enviado %}<div class="ok">¡Gracias! Recibimos tu mensaje y te contactaremos pronto.</div>{% endif %}
+    <form method="post" action="#contacto">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="{% if field.name == 'mensaje' %}full{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for e in field.errors %}<div class="err">{{ e }}</div>{% endfor %}
+      </div>
+      {% endfor %}
+      <div class="full"><button class="btn btn-blanco" style="background:var(--c2);color:#fff" type="submit">Enviar</button></div>
+    </form>
+  </div>
+</section>
+
+<footer>© Studio Toma Uno · La Ligua, Chile · <a href="https://www.instagram.com/studiotomauno/" target="_blank" rel="noopener">@studiotomauno</a></footer>
+<a class="wsp" href="https://wa.me/{{ whatsapp }}?text=Hola%20Studio%20Toma%20Uno%2C%20quiero%20cotizar%20videos" target="_blank" rel="noopener">WhatsApp</a>
+</body>
+</html>
